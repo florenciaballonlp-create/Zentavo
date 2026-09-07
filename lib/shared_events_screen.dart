@@ -912,6 +912,7 @@ Descarga Zentavo y únete usando este código.
                       return _EventoCard(
                         evento: evento,
                         currency: widget.currency,
+                        strings: widget.strings,
                         onTap: () => _verDetalleEvento(evento),
                         onCompartir: () => _compartirEvento(evento),
                         onEliminar: () {
@@ -956,6 +957,7 @@ Descarga Zentavo y únete usando este código.
 class _EventoCard extends StatelessWidget {
   final EventoCompartido evento;
   final AppCurrency currency;
+  final AppStrings strings;
   final VoidCallback onTap;
   final VoidCallback onCompartir;
   final VoidCallback onEliminar;
@@ -964,10 +966,35 @@ class _EventoCard extends StatelessWidget {
     Key? key,
     required this.evento,
     required this.currency,
+    required this.strings,
     required this.onTap,
     required this.onCompartir,
     required this.onEliminar,
   }) : super(key: key);
+
+  String _tr({
+    required String es,
+    String? en,
+    String? pt,
+    String? it,
+    String? zh,
+    String? ja,
+  }) {
+    switch (strings.language) {
+      case AppLanguage.english:
+        return en ?? es;
+      case AppLanguage.portuguese:
+        return pt ?? es;
+      case AppLanguage.italian:
+        return it ?? es;
+      case AppLanguage.chinese:
+        return zh ?? es;
+      case AppLanguage.japanese:
+        return ja ?? es;
+      case AppLanguage.spanish:
+        return es;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
